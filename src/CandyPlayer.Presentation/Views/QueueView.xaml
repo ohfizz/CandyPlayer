@@ -1,0 +1,72 @@
+<UserControl x:Class="CandyPlayer.Views.QueueView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <DockPanel Margin="0,8,8,0">
+    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,16">
+      <Button DockPanel.Dock="Right" Content="Clear queue" Style="{StaticResource DangerButton}" Command="{Binding ClearCommand}"/>
+      <TextBlock Text="Queue" Style="{StaticResource PageTitle}"/>
+    </DockPanel>
+    <TextBlock Text="The queue is empty. Add tracks from your library." Style="{StaticResource MetaText}" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="{Binding IsEmpty, Converter={StaticResource BoolVis}}"/>
+    <Grid Visibility="{Binding IsEmpty, Converter={StaticResource VisInvert}}">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*"/>
+        <ColumnDefinition Width="300"/>
+      </Grid.ColumnDefinitions>
+      <ListBox ItemsSource="{Binding Items}" AllowDrop="True" PreviewMouseMove="OnMove" Drop="OnDrop" DragOver="OnDragOver">
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <Grid Height="64" ToolTip="{Binding Title}">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="4"/>
+                <ColumnDefinition Width="56"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="88"/>
+                <ColumnDefinition Width="132"/>
+              </Grid.ColumnDefinitions>
+              <Border Width="3" CornerRadius="2" HorizontalAlignment="Left" Background="{StaticResource Brush.Accent}" Visibility="{Binding IsCurrent, Converter={StaticResource BoolVis}}"/>
+              <Border Grid.Column="1" Width="48" Height="48" CornerRadius="8" Background="{StaticResource Brush.Elevated}" Margin="8,0,0,0">
+                <Grid>
+                  <TextBlock Text="&#xE8D6;" FontFamily="{StaticResource IconFont}" Foreground="{StaticResource Brush.Muted}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                  <Image Source="{Binding ArtworkPath, Converter={StaticResource Artwork}, ConverterParameter=96}" Stretch="UniformToFill"/>
+                </Grid>
+              </Border>
+              <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="12,0">
+                <TextBlock Text="{Binding Title}" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Text="{Binding Artist}" Style="{StaticResource MetaText}" TextTrimming="CharacterEllipsis"/>
+              </StackPanel>
+              <TextBlock Grid.Column="3" Text="Playing" Foreground="{StaticResource Brush.Accent}" FontWeight="SemiBold" VerticalAlignment="Center" Visibility="{Binding IsCurrent, Converter={StaticResource BoolVis}}"/>
+              <StackPanel Grid.Column="4" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Style="{StaticResource IconButton}" ToolTip="Move up" Command="{Binding DataContext.MoveUpCommand, RelativeSource={RelativeSource AncestorType=ListBox}}" CommandParameter="{Binding}">
+                  <TextBlock Text="&#xE70E;" FontFamily="{StaticResource IconFont}" FontSize="14"/>
+                </Button>
+                <Button Style="{StaticResource IconButton}" ToolTip="Move down" Command="{Binding DataContext.MoveDownCommand, RelativeSource={RelativeSource AncestorType=ListBox}}" CommandParameter="{Binding}">
+                  <TextBlock Text="&#xE70D;" FontFamily="{StaticResource IconFont}" FontSize="14"/>
+                </Button>
+                <Button Style="{StaticResource IconButton}" ToolTip="Remove" Command="{Binding DataContext.RemoveCommand, RelativeSource={RelativeSource AncestorType=ListBox}}" CommandParameter="{Binding}">
+                  <TextBlock Text="&#xE711;" FontFamily="{StaticResource IconFont}" FontSize="14"/>
+                </Button>
+              </StackPanel>
+            </Grid>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+      <StackPanel Grid.Column="1" Margin="20,0,0,0">
+        <TextBlock Text="Up next" Style="{StaticResource SectionTitle}"/>
+        <ItemsControl ItemsSource="{Binding UpNext}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <StackPanel Margin="0,0,0,12">
+                <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Style="{StaticResource MetaText}" TextTrimming="CharacterEllipsis">
+                  <Run Text="{Binding Artist, Mode=OneWay}"/>
+                  <Run Text=" · "/>
+                  <Run Text="{Binding Duration, Mode=OneWay}"/>
+                </TextBlock>
+              </StackPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </Grid>
+  </DockPanel>
+</UserControl>

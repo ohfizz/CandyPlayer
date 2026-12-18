@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>1.0.0</Version>
+    <Product>CandyPlayer</Product>
+    <Company>CandyPlayer</Company>
+    <Copyright>Copyright © CandyPlayer</Copyright>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,22 @@
+﻿<Application x:Class="CandyPlayer.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:CandyPlayer"
+             ShutdownMode="OnExplicitShutdown">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Themes/Candy.xaml"/>
+      </ResourceDictionary.MergedDictionaries>
+      <local:ArtworkConverter x:Key="Artwork"/>
+      <local:NullToVisibilityConverter x:Key="Vis"/>
+      <local:NullToVisibilityConverter x:Key="VisInvert" Invert="True"/>
+      <local:BoolBrushConverter x:Key="ActiveBrush"/>
+      <local:TimeSpanConverter x:Key="Clock"/>
+      <local:PageMatchConverter x:Key="PageIs"/>
+      <local:StringMatchConverter x:Key="Match"/>
+      <local:PageVisibilityConverter x:Key="PageVis"/>
+      <BooleanToVisibilityConverter x:Key="BoolVis"/>
+    </ResourceDictionary>
+  </Application.Resources>
+</Application>

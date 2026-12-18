@@ -1,0 +1,82 @@
+<UserControl x:Class="CandyPlayer.Views.PlaylistsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid Margin="0,8,8,0">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="280"/>
+      <ColumnDefinition Width="*"/>
+    </Grid.ColumnDefinitions>
+    <DockPanel Margin="0,0,20,0">
+      <Button DockPanel.Dock="Top" Style="{StaticResource PrimaryButton}" Content="New playlist" Command="{Binding CreateCommand}" HorizontalAlignment="Stretch" Margin="0,0,0,16"/>
+      <ListBox ItemsSource="{Binding Playlists}" SelectedItem="{Binding Selected}">
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <StackPanel Margin="8,8">
+              <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+              <TextBlock Style="{StaticResource MetaText}" Text="{Binding TrackIds.Count, StringFormat={}{0} tracks}"/>
+            </StackPanel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </DockPanel>
+    <DockPanel Grid.Column="1">
+      <StackPanel DockPanel.Dock="Top" Margin="0,0,0,16">
+        <TextBlock Text="{Binding Selected.Name, TargetNullValue=Playlists}" Style="{StaticResource PageTitle}"/>
+        <TextBlock Text="{Binding Summary}" Style="{StaticResource MetaText}" Margin="0,6,0,14"/>
+        <StackPanel Orientation="Horizontal">
+          <Button Style="{StaticResource PrimaryButton}" Content="Play" Command="{Binding PlayCommand}" Margin="0,0,8,0"/>
+          <Button Style="{StaticResource SecondaryButton}" Content="Shuffle" Command="{Binding ShufflePlayCommand}" Margin="0,0,8,0"/>
+          <Button Style="{StaticResource SecondaryButton}" Content="Add to queue" Command="{Binding AddToQueueCommand}" Margin="0,0,8,0"/>
+          <Button Style="{StaticResource SecondaryButton}" Content="Rename" Command="{Binding RenameCommand}" Margin="0,0,8,0"/>
+          <Button Style="{StaticResource DangerButton}" Content="Delete" Command="{Binding DeleteCommand}"/>
+        </StackPanel>
+      </StackPanel>
+      <Grid>
+        <TextBlock Text="This playlist is empty. Add tracks from the library." HorizontalAlignment="Center" VerticalAlignment="Center">
+          <TextBlock.Style>
+            <Style TargetType="TextBlock" BasedOn="{StaticResource MetaText}">
+              <Setter Property="Visibility" Value="Collapsed"/>
+              <Style.Triggers>
+                <MultiDataTrigger>
+                  <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding Selected, Converter={StaticResource Vis}}" Value="Visible"/>
+                    <Condition Binding="{Binding HasTracks}" Value="False"/>
+                  </MultiDataTrigger.Conditions>
+                  <Setter Property="Visibility" Value="Visible"/>
+                </MultiDataTrigger>
+              </Style.Triggers>
+            </Style>
+          </TextBlock.Style>
+        </TextBlock>
+        <ListBox ItemsSource="{Binding Tracks}" Visibility="{Binding HasTracks, Converter={StaticResource BoolVis}}">
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <Grid Height="56" ToolTip="{Binding DisplayTitle}">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*"/>
+                  <ColumnDefinition Width="180"/>
+                  <ColumnDefinition Width="72"/>
+                  <ColumnDefinition Width="132"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{Binding DisplayTitle}" FontSize="16" FontWeight="Medium" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Grid.Column="1" Text="{Binding DisplayArtist}" Style="{StaticResource MetaText}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Grid.Column="2" Text="{Binding Duration, Converter={StaticResource Clock}}" Style="{StaticResource CaptionText}" VerticalAlignment="Center"/>
+                <StackPanel Grid.Column="3" Orientation="Horizontal" HorizontalAlignment="Right">
+                  <Button Style="{StaticResource IconButton}" ToolTip="Move up" Command="{Binding DataContext.MoveUpCommand, RelativeSource={RelativeSource AncestorType=ListBox}}" CommandParameter="{Binding}">
+                    <TextBlock Text="&#xE70E;" FontFamily="{StaticResource IconFont}" FontSize="14"/>
+                  </Button>
+                  <Button Style="{StaticResource IconButton}" ToolTip="Move down" Command="{Binding DataContext.MoveDownCommand, RelativeSource={RelativeSource AncestorType=ListBox}}" CommandParameter="{Binding}">
+                    <TextBlock Text="&#xE70D;" FontFamily="{StaticResource IconFont}" FontSize="14"/>
+                  </Button>
+                  <Button Style="{StaticResource IconButton}" ToolTip="Remove from playlist" Command="{Binding DataContext.RemoveTrackCommand, RelativeSource={RelativeSource AncestorType=ListBox}}" CommandParameter="{Binding}">
+                    <TextBlock Text="&#xE711;" FontFamily="{StaticResource IconFont}" FontSize="14"/>
+                  </Button>
+                </StackPanel>
+              </Grid>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </Grid>
+    </DockPanel>
+  </Grid>
+</UserControl>
