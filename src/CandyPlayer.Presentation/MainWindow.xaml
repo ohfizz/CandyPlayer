@@ -104,10 +104,18 @@
         </Rectangle>
       </Grid>
       <Grid x:Name="HeaderBar" Margin="28,8,16,0">
-        <Grid HorizontalAlignment="Stretch" VerticalAlignment="Center" MaxWidth="520" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="520"/>
+          <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid Grid.Column="1" VerticalAlignment="Center" shell:WindowChrome.IsHitTestVisibleInChrome="True">
           <TextBlock Text="Search tracks, artists, albums, playlists" Style="{StaticResource MetaText}" Margin="16,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False" Visibility="{Binding SearchText, Converter={StaticResource VisInvert}}"/>
           <TextBox x:Name="SearchBox" Style="{StaticResource SearchBox}" shell:WindowChrome.IsHitTestVisibleInChrome="True" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" ToolTip="Search tracks, artists, albums and playlists. Ctrl+K"/>
         </Grid>
+        <Button Grid.Column="2" Style="{StaticResource IconButton}" Margin="12,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Click="OpenYouTubeClick" ToolTip="Open window" shell:WindowChrome.IsHitTestVisibleInChrome="True" AutomationProperties.Name="Open YouTube">
+          <Path Width="20" Height="12" Stretch="Fill" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Data="F0 M2,1.2 A2,2 0 0 1 4,0 H20 A2,2 0 0 1 22,1.2 V10.8 A2,2 0 0 1 20,12 H4 A2,2 0 0 1 2,10.8 Z M9.2,3.4 L16.2,6 L9.2,8.6 Z"/>
+        </Button>
       </Grid>
       <Grid Grid.Row="1" Margin="32,8,32,12">
         <views:HomeView DataContext="{Binding Home}" Visibility="{Binding DataContext.Page, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource PageVis}, ConverterParameter=Home}"/>
@@ -118,7 +126,13 @@
         <views:QueueView DataContext="{Binding Queue}" Visibility="{Binding DataContext.Page, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource PageVis}, ConverterParameter=Queue}"/>
         <views:SettingsView DataContext="{Binding Settings}" Visibility="{Binding DataContext.Page, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource PageVis}, ConverterParameter=Settings}"/>
       </Grid>
-      <Border Grid.Row="0" VerticalAlignment="Top" HorizontalAlignment="Left" Width="{Binding ActualWidth, ElementName=SearchBox}" Margin="28,52,0,0" Background="{StaticResource Brush.Glass}" BorderBrush="{StaticResource Brush.GlassEdge}" BorderThickness="1" CornerRadius="12" Padding="8" Visibility="{Binding SearchOpen, Converter={StaticResource BoolVis}}" Panel.ZIndex="30" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+      <Grid Grid.RowSpan="2" Margin="{Binding Margin, ElementName=HeaderBar}" Panel.ZIndex="30">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="520"/>
+          <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+      <Border Grid.Column="1" VerticalAlignment="Top" Margin="0,44,0,0" Background="{StaticResource Brush.Glass}" BorderBrush="{StaticResource Brush.GlassEdge}" BorderThickness="1" CornerRadius="12" Padding="8" Visibility="{Binding SearchOpen, Converter={StaticResource BoolVis}}" shell:WindowChrome.IsHitTestVisibleInChrome="True">
         <DockPanel>
           <TextBlock DockPanel.Dock="Top" Text="No matches" Foreground="{StaticResource Brush.Muted}" Margin="8,4,8,6" Visibility="{Binding SearchEmpty, Converter={StaticResource BoolVis}}"/>
           <ListBox ItemsSource="{Binding SearchHits}" MaxHeight="320" BorderThickness="0" Background="Transparent">
@@ -135,6 +149,7 @@
           </ListBox>
         </DockPanel>
       </Border>
+      </Grid>
     </Grid>
 
     <Border Grid.Column="2" Grid.Row="0" Width="340" BorderBrush="{StaticResource Brush.WindowEdge}" BorderThickness="1,0,0,0" Visibility="{Binding NowPlayingOpen, Converter={StaticResource BoolVis}}">

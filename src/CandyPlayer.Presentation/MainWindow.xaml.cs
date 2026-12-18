@@ -14,6 +14,7 @@ public partial class MainWindow : Window
     private readonly GlobalHotkeyService _hotkeys;
     private readonly ShellViewModel _shell;
     private readonly System.Windows.Forms.NotifyIcon _tray;
+    private BlankShellWindow? _blank;
     private bool _exit;
 
     public MainWindow(ShellViewModel shell, GlobalHotkeyService hotkeys, MusicLibraryService library)
@@ -183,6 +184,21 @@ public partial class MainWindow : Window
     private void MaximizeClick(object sender, RoutedEventArgs e) =>
         WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
     private void CloseClick(object sender, RoutedEventArgs e) => Close();
+
+    private void OpenYouTubeClick(object sender, RoutedEventArgs e)
+    {
+        if (_blank is { IsVisible: true })
+        {
+            if (_blank.WindowState == WindowState.Minimized)
+                _blank.WindowState = WindowState.Normal;
+            _blank.Activate();
+            return;
+        }
+
+        _blank = new BlankShellWindow { Left = Left + 36, Top = Top + 36 };
+        _blank.Closed += (_, _) => _blank = null;
+        _blank.Show();
+    }
 
     private void OpenMini(object sender, RoutedEventArgs e)
     {
