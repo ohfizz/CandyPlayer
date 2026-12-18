@@ -4,14 +4,15 @@
              xmlns:local="clr-namespace:CandyPlayer"
              xmlns:controls="clr-namespace:CandyPlayer.Controls">
   <Grid>
-    <Ellipse Width="520" Height="280" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-60,-40,0" IsHitTestVisible="False">
-      <Ellipse.Fill>
-        <RadialGradientBrush>
-          <GradientStop Color="#55FF287F" Offset="0"/>
-          <GradientStop Color="#00941348" Offset="1"/>
+    <Rectangle IsHitTestVisible="False">
+      <Rectangle.Fill>
+        <RadialGradientBrush GradientOrigin="1,0" Center="1,0" RadiusX="0.85" RadiusY="0.55">
+          <GradientStop Color="#33FF287F" Offset="0"/>
+          <GradientStop Color="#12941348" Offset="0.28"/>
+          <GradientStop Color="#000B0910" Offset="0.62"/>
         </RadialGradientBrush>
-      </Ellipse.Fill>
-    </Ellipse>
+      </Rectangle.Fill>
+    </Rectangle>
     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="560" Visibility="{Binding IsEmpty, Converter={StaticResource BoolVis}}">
       <Border Width="84" Height="84" CornerRadius="22" Background="{StaticResource Brush.Accent}" HorizontalAlignment="Center">
         <TextBlock Text="&#xE768;" FontFamily="{StaticResource IconFont}" FontSize="32" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -25,31 +26,39 @@
     </StackPanel>
     <ScrollViewer VerticalScrollBarVisibility="Auto" Visibility="{Binding IsEmpty, Converter={StaticResource VisInvert}}">
       <StackPanel Margin="4,4,12,24">
-        <DockPanel Margin="0,4,0,18">
-          <TextBlock DockPanel.Dock="Right" Text="{Binding TodayText}" Style="{StaticResource MetaText}" VerticalAlignment="Center"/>
-          <StackPanel>
-            <TextBlock Text="Welcome back" FontSize="42" FontWeight="SemiBold"/>
-            <TextBlock Text="Pick up where you left off." Style="{StaticResource MetaText}" Margin="0,4,0,0"/>
-          </StackPanel>
-        </DockPanel>
-
-        <Grid Margin="0,0,0,22">
+        <Grid Margin="0,4,0,18">
           <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="2*"/>
-            <ColumnDefinition Width="16"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+          </Grid.ColumnDefinitions>
+          <StackPanel Margin="0,0,16,0">
+            <TextBlock Text="Welcome back" FontSize="42" FontWeight="SemiBold" TextWrapping="Wrap"/>
+            <TextBlock Text="Pick up where you left off." Style="{StaticResource MetaText}" Margin="0,4,0,0" TextWrapping="Wrap"/>
+          </StackPanel>
+          <TextBlock Grid.Column="1" Text="{Binding TodayText}" Style="{StaticResource MetaText}" VerticalAlignment="Center"/>
+        </Grid>
+
+        <Grid x:Name="Hero" Margin="0,0,0,22" SizeChanged="HeroSizeChanged">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+          </Grid.RowDefinitions>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition x:Name="ContinueColumn" Width="2*"/>
+            <ColumnDefinition x:Name="HeroGap" Width="16"/>
             <ColumnDefinition Width="*"/>
           </Grid.ColumnDefinitions>
-          <Border Style="{StaticResource GlassCard}" Padding="16" Visibility="{Binding ContinueTrack, Converter={StaticResource Vis}}">
+          <Border x:Name="ContinueCard" Style="{StaticResource GlassCard}" Padding="16" Visibility="{Binding ContinueTrack, Converter={StaticResource Vis}}">
             <DockPanel>
               <Button DockPanel.Dock="Right" Style="{StaticResource PlayButton}" Command="{Binding ContinueCommand}" ToolTip="Resume" VerticalAlignment="Center" Margin="12,0,0,0">
                 <TextBlock Text="&#xE768;" FontFamily="{StaticResource IconFont}" Foreground="White" FontSize="16"/>
               </Button>
-              <Border Width="92" Height="92" CornerRadius="12" Background="{StaticResource Brush.Elevated}" Margin="0,0,14,0" ClipToBounds="True">
+              <controls:RoundedClipBorder Width="92" Height="92" CornerRadius="12" BorderBrush="{StaticResource Brush.WindowEdge}" BorderThickness="1" Background="{StaticResource Brush.Elevated}" Margin="0,0,14,0">
                 <Grid>
                   <controls:CoverPlate Seed="{Binding ContinueTrack.DisplayTitle}"/>
                   <Image Source="{Binding ContinueTrack.ArtworkPath, Converter={StaticResource Artwork}, ConverterParameter=184}" Stretch="UniformToFill"/>
                 </Grid>
-              </Border>
+              </controls:RoundedClipBorder>
               <StackPanel VerticalAlignment="Center">
                 <TextBlock Text="CONTINUE LISTENING" Style="{StaticResource CaptionText}"/>
                 <TextBlock Text="{Binding ContinueTrack.DisplayTitle}" FontSize="20" FontWeight="SemiBold" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
@@ -60,7 +69,7 @@
               </StackPanel>
             </DockPanel>
           </Border>
-          <UniformGrid Grid.Column="2" Columns="2" Rows="2">
+          <UniformGrid x:Name="Stats" Grid.Column="2" Columns="2" Rows="2">
             <Border Style="{StaticResource GlassCard}" CornerRadius="12" Margin="0,0,8,8" Padding="12">
               <StackPanel><TextBlock Text="{Binding TrackCount}" FontSize="22" FontWeight="SemiBold"/><TextBlock Text="Tracks" Style="{StaticResource CaptionText}"/></StackPanel>
             </Border>
@@ -87,12 +96,12 @@
               <DataTemplate>
                 <Button Style="{StaticResource SubtleButton}" Width="148" Margin="0,0,12,0" Padding="0" Command="{Binding DataContext.PlayCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" ToolTip="{Binding DisplayTitle}">
                   <StackPanel>
-                    <Border Width="132" Height="132" CornerRadius="12" Background="{StaticResource Brush.Surface}" ClipToBounds="True" HorizontalAlignment="Center">
+                    <controls:RoundedClipBorder Width="132" Height="132" CornerRadius="12" BorderBrush="{StaticResource Brush.WindowEdge}" BorderThickness="1" Background="{StaticResource Brush.Surface}" HorizontalAlignment="Center">
                       <Grid>
                         <controls:CoverPlate Seed="{Binding DisplayTitle}"/>
                         <Image Source="{Binding ArtworkPath, Converter={StaticResource Artwork}, ConverterParameter=264}" Stretch="UniformToFill"/>
                       </Grid>
-                    </Border>
+                    </controls:RoundedClipBorder>
                     <TextBlock Text="{Binding DisplayTitle}" FontWeight="SemiBold" Margin="4,8,4,0" TextTrimming="CharacterEllipsis"/>
                     <TextBlock Text="{Binding DisplayArtist}" Style="{StaticResource CaptionText}" Margin="4,2,4,8" TextTrimming="CharacterEllipsis"/>
                   </StackPanel>
@@ -112,12 +121,12 @@
               <Button Style="{StaticResource RowButton}" Command="{Binding DataContext.PlayCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}">
                 <DockPanel>
                   <TextBlock DockPanel.Dock="Right" Text="{Binding Duration, Converter={StaticResource Clock}}" Style="{StaticResource CaptionText}" VerticalAlignment="Center"/>
-                  <Border Width="40" Height="40" CornerRadius="8" Background="{StaticResource Brush.Surface}" Margin="0,0,12,0" ClipToBounds="True">
+                  <controls:RoundedClipBorder Width="40" Height="40" CornerRadius="8" BorderBrush="{StaticResource Brush.WindowEdge}" BorderThickness="1" Background="{StaticResource Brush.Surface}" Margin="0,0,12,0">
                     <Grid>
                       <controls:CoverPlate Seed="{Binding DisplayTitle}"/>
                       <Image Source="{Binding ArtworkPath, Converter={StaticResource Artwork}, ConverterParameter=80}" Stretch="UniformToFill"/>
                     </Grid>
-                  </Border>
+                  </controls:RoundedClipBorder>
                   <StackPanel VerticalAlignment="Center">
                     <TextBlock Text="{Binding DisplayTitle}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
                     <TextBlock Text="{Binding DisplayArtist}" Style="{StaticResource CaptionText}"/>

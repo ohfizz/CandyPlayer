@@ -63,6 +63,7 @@ public partial class ShellViewModel : ObservableObject
     [ObservableProperty] private bool searchEmpty;
     [ObservableProperty] private bool equalizerOpen;
     [ObservableProperty] private bool nowPlayingOpen = true;
+    [ObservableProperty] private bool compact;
 
     partial void OnPageChanged(AppPage value)
     {

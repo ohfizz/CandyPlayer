@@ -47,7 +47,7 @@
         <StackPanel Visibility="{Binding Section, Converter={StaticResource PageVis}, ConverterParameter=Playback}">
           <TextBlock Text="Playback" Style="{StaticResource PageTitle}" Margin="0,0,0,16"/>
           <TextBlock Text="Default volume" Style="{StaticResource MetaText}"/>
-          <Slider Width="280" HorizontalAlignment="Left" Minimum="0" Maximum="100" Value="{Binding DefaultVolume}" Margin="0,12,0,8"/>
+          <Slider MaxWidth="280" HorizontalAlignment="Stretch" Minimum="0" Maximum="100" Value="{Binding DefaultVolume}" Margin="0,12,0,8"/>
           <CheckBox Content="Shuffle by default" IsChecked="{Binding Shuffle}"/>
           <TextBlock Text="Repeat" Style="{StaticResource MetaText}" Margin="0,8,0,0"/>
           <ComboBox Width="220" Style="{StaticResource CandyCombo}" HorizontalAlignment="Left" Margin="0,8,0,0" SelectedIndex="{Binding Repeat}">
@@ -59,7 +59,7 @@
         <StackPanel Visibility="{Binding Section, Converter={StaticResource PageVis}, ConverterParameter=Audio}">
           <TextBlock Text="Audio" Style="{StaticResource PageTitle}" Margin="0,0,0,16"/>
           <TextBlock Text="Output device" Style="{StaticResource MetaText}"/>
-          <ComboBox Width="420" Style="{StaticResource CandyCombo}" HorizontalAlignment="Left" Margin="0,8,0,8" ItemsSource="{Binding Devices}" DisplayMemberPath="Name" SelectedValuePath="Id" SelectedValue="{Binding SelectedDeviceId}"/>
+          <ComboBox MaxWidth="420" Style="{StaticResource CandyCombo}" HorizontalAlignment="Stretch" Margin="0,8,0,8" ItemsSource="{Binding Devices}" DisplayMemberPath="Name" SelectedValuePath="Id" SelectedValue="{Binding SelectedDeviceId}"/>
           <TextBlock Text="The device list is the output CandyPlayer opens for playback." Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="0,0,0,16"/>
           <views:EqualizerView/>
           <TextBlock Text="Formats" Style="{StaticResource SectionTitle}" Margin="0,24,0,8"/>
@@ -88,8 +88,8 @@
             <ItemsControl.ItemTemplate>
               <DataTemplate>
                 <DockPanel Margin="0,6">
-                  <TextBox DockPanel.Dock="Right" Width="240" IsReadOnly="True" Text="{Binding Gesture}" PreviewKeyDown="CaptureKey" Tag="{Binding}"/>
-                  <TextBlock Text="{Binding Label}" VerticalAlignment="Center" FontSize="15"/>
+                  <TextBox DockPanel.Dock="Right" Width="168" MinWidth="120" IsReadOnly="True" Text="{Binding Gesture}" PreviewKeyDown="CaptureKey" Tag="{Binding}"/>
+                  <TextBlock Text="{Binding Label}" VerticalAlignment="Center" FontSize="15" TextTrimming="CharacterEllipsis"/>
                 </DockPanel>
               </DataTemplate>
             </ItemsControl.ItemTemplate>

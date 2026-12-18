@@ -3,8 +3,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <Grid Margin="0,8,8,0">
     <Grid.ColumnDefinitions>
-      <ColumnDefinition Width="280"/>
-      <ColumnDefinition Width="*"/>
+      <ColumnDefinition Width="2*" MinWidth="160" MaxWidth="280"/>
+      <ColumnDefinition Width="3*"/>
     </Grid.ColumnDefinitions>
     <DockPanel Margin="0,0,20,0">
       <Button DockPanel.Dock="Top" Style="{StaticResource PrimaryButton}" Content="New playlist" Command="{Binding CreateCommand}" HorizontalAlignment="Stretch" Margin="0,0,0,16"/>
@@ -53,10 +53,10 @@
             <DataTemplate>
               <Grid Height="56" ToolTip="{Binding DisplayTitle}">
                 <Grid.ColumnDefinitions>
-                  <ColumnDefinition Width="*"/>
-                  <ColumnDefinition Width="180"/>
-                  <ColumnDefinition Width="72"/>
-                  <ColumnDefinition Width="132"/>
+                  <ColumnDefinition Width="2*"/>
+                  <ColumnDefinition Width="*" MinWidth="72"/>
+                  <ColumnDefinition Width="56"/>
+                  <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <TextBlock Text="{Binding DisplayTitle}" FontSize="16" FontWeight="Medium" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
                 <TextBlock Grid.Column="1" Text="{Binding DisplayArtist}" Style="{StaticResource MetaText}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>

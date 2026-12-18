@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:CandyPlayer.Controls">
   <DockPanel Margin="8,8,16,12">
-    <DockPanel DockPanel.Dock="Top" Margin="8,36,8,12">
+    <DockPanel DockPanel.Dock="Top" Margin="8,48,8,12">
       <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Command="{Binding ToggleNowPlayingCommand}" ToolTip="Hide Now Playing">
         <TextBlock Text="&#xE89F;" FontFamily="{StaticResource IconFont}" FontSize="14"/>
       </Button>
@@ -22,12 +22,12 @@
             </RadialGradientBrush>
           </Ellipse.Fill>
         </Ellipse>
-        <Border CornerRadius="16" ClipToBounds="True">
+        <controls:RoundedClipBorder CornerRadius="16" BorderBrush="{StaticResource Brush.WindowEdge}" BorderThickness="1">
           <Grid>
             <controls:CoverPlate Seed="{Binding Title}"/>
             <Image Source="{Binding ArtworkPath, Converter={StaticResource Artwork}, ConverterParameter=500}" Stretch="UniformToFill"/>
           </Grid>
-        </Border>
+        </controls:RoundedClipBorder>
       </Grid>
       <DockPanel Margin="8,16,8,0">
         <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Command="{Binding ToggleFavouriteCommand}" ToolTip="Like">
@@ -87,12 +87,12 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="44"/>
               </Grid.ColumnDefinitions>
-              <Border Width="36" Height="36" CornerRadius="6" Background="{StaticResource Brush.Surface}" ClipToBounds="True">
+              <controls:RoundedClipBorder Width="36" Height="36" CornerRadius="6" BorderBrush="{StaticResource Brush.WindowEdge}" BorderThickness="1" Background="{StaticResource Brush.Surface}">
                 <Grid>
                   <TextBlock Text="&#xE8D6;" FontFamily="{StaticResource IconFont}" FontSize="12" Foreground="{StaticResource Brush.Muted}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                   <Image Source="{Binding ArtworkPath, Converter={StaticResource Artwork}, ConverterParameter=72}" Stretch="UniformToFill"/>
                 </Grid>
-              </Border>
+              </controls:RoundedClipBorder>
               <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="8,0,0,0">
                 <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
                 <TextBlock Text="{Binding Artist}" Style="{StaticResource CaptionText}" TextTrimming="CharacterEllipsis"/>

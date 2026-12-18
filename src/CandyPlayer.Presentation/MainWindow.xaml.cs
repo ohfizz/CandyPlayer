@@ -33,14 +33,9 @@ public partial class MainWindow : Window
         menu.Items.Add("Exit", null, (_, _) => ExitApplication());
         _tray.ContextMenuStrip = menu;
         _tray.DoubleClick += (_, _) => RestoreFromTray();
-        StateChanged += (_, _) => MaxGlyph.Text = WindowState == WindowState.Maximized ? "\uE923" : "\uE922";
-        SizeChanged += (_, _) =>
-        {
-            if (ActualWidth < 1180)
-                _shell.NowPlayingOpen = false;
-            else if (ActualWidth > 1420)
-                _shell.NowPlayingOpen = true;
-        };
+        StateChanged += (_, _) => ApplyWindowShape();
+        SizeChanged += (_, _) => ApplyResponsiveLayout();
+        Loaded += (_, _) => ApplyResponsiveLayout();
         shell.Settings.ShortcutsChanged += (_, _) => RegisterHotkeys();
         Drop += OnDropFiles;
         SeekSlider.AddHandler(Thumb.DragStartedEvent, new DragStartedEventHandler((_, _) => shell.Player.UserSeeking = true));
@@ -62,8 +57,57 @@ public partial class MainWindow : Window
         base.OnSourceInitialized(e);
         var source = (HwndSource)PresentationSource.FromVisual(this)!;
         source.AddHook(WndProc);
+        ApplyWindowShape();
+        EnableRoundedShadow(source.Handle);
         _hotkeys.Attach(source.Handle, action => Dispatcher.Invoke(() => _shell.HandleShortcut(action)));
         RegisterHotkeys();
+    }
+
+    private void ApplyWindowShape()
+    {
+        var maximised = WindowState == WindowState.Maximized;
+        MaxGlyph.Text = maximised ? "\uE923" : "\uE922";
+        WindowEdge.BorderThickness = maximised ? new Thickness(0) : new Thickness(1);
+        WindowEdge.CornerRadius = maximised ? new CornerRadius(0) : new CornerRadius(12);
+    }
+
+    private void ApplyResponsiveLayout()
+    {
+        var width = ActualWidth;
+        var compact = width < 1080;
+        _shell.Compact = compact;
+        SidebarColumn.Width = new GridLength(compact ? 76 : 248);
+        VolumeSlider.Width = compact ? 72 : 108;
+        if (width < 1180)
+            _shell.NowPlayingOpen = false;
+        else if (width > 1420)
+            _shell.NowPlayingOpen = true;
+        HeaderBar.Margin = new Thickness(28, 8, _shell.NowPlayingOpen ? 16 : 150, 0);
+    }
+
+    private static void EnableRoundedShadow(IntPtr handle)
+    {
+        var preference = 2;
+        DwmSetWindowAttribute(handle, 33, ref preference, 4);
+        var border = 0x0052414C;
+        DwmSetWindowAttribute(handle, 34, ref border, 4);
+        var margins = new WindowMargins { Left = 1, Right = 1, Top = 1, Bottom = 1 };
+        DwmExtendFrameIntoClientArea(handle, ref margins);
+    }
+
+    [DllImport("dwmapi.dll")]
+    private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attribute, ref int value, int size);
+
+    [DllImport("dwmapi.dll")]
+    private static extern int DwmExtendFrameIntoClientArea(IntPtr hwnd, ref WindowMargins margins);
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct WindowMargins
+    {
+        public int Left;
+        public int Right;
+        public int Top;
+        public int Bottom;
     }
 
     protected override void OnPreviewKeyDown(KeyEventArgs e)
